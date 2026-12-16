@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badminton with me?</title>
+<meta name="claude:search" content="A playful invitation page asking someone to come play badminton. It shows a drawn shuttlecock on a court-green background with Yes and No buttons; the No button runs away from the cursor or finger and the Yes button follows the pointer around. Saying yes shows a celebration with confetti. Similar to the viral 'will you be my valentine' runaway-button pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1f7a4d,#0f3d27);--line:light-dark(#ffffffcc,#ffffff88);--ink:#fff;--yes:#ffd23f;--yesInk:#3a2a00;--no:#ffffff;--noInk:#1f7a4d;--pink:#ff6b8b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.court{position:fixed;inset:0;pointer-events:none}
+.court div{position:absolute;border:3px solid var(--line);opacity:.35}
+.c1{inset:4vh 4vw}.c2{left:4vw;right:4vw;top:50%;border-width:3px 0 0!important}
+.c3{top:4vh;bottom:4vh;left:50%;border-width:0 0 0 3px!important}
+.c4{inset:4vh 10vw}
+main{position:relative;height:100%;display:grid;place-items:center;text-align:center;padding:16px}
+.card{max-width:560px}
+.shuttle{width:min(42vw,200px);height:auto;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 10px 18px #0004)}
+@keyframes float{50%{transform:translateY(-14px) rotate(-6deg)}}
+h1{font:800 clamp(32px,7vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;margin:14px 0 8px}
+.sub{margin:0 0 28px;opacity:.9}
+.row{display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px}
+button{font:800 20px/1 "Baloo 2",system-ui,sans-serif;border:0;border-radius:999px;padding:16px 34px;min-height:56px;cursor:pointer;box-shadow:0 6px 0 #0003,0 10px 24px #0003}
+#yes{background:var(--yes);color:var(--yesInk);z-index:5}
+#yes.chase{position:fixed;left:0;top:0;transition:none;will-change:transform}
+#no{background:var(--no);color:var(--noInk);z-index:4;white-space:nowrap}
+#no.run{position:fixed;transition:left .25s cubic-bezier(.3,1.4,.6,1),top .25s cubic-bezier(.3,1.4,.6,1)}
+button:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:14px;opacity:.75;pointer-events:none}
+</style>
+<div class="court"><div class="c1"></div><div class="c4"></div><div class="c2"></div><div class="c3"></div></div>
+<main id="ask">
+  <div class="card">
+    <svg class="shuttle" viewBox="0 0 200 220" aria-hidden="true">
+      <path d="M60 20 L140 20 L120 150 L80 150 Z" fill="#fff" stroke="#e6e6e6" stroke-width="3"/>
+      <path d="M75 20 L92 150 M100 20 L100 150 M125 20 L108 150" stroke="#d9d9d9" stroke-width="3"/>
+      <path d="M68 70 H132 M74 110 H126" stroke="#ff6b8b" stroke-width="5"/>
+      <ellipse cx="100" cy="150" rx="26" ry="8" fill="#ff6b8b"/>
+      <path d="M74 150 Q74 200 100 200 Q126 200 126 150 Z" fill="#fff4dc" stroke="#e8d3a8" stroke-width="3"/>
+      <path d="M92 176 q8 8 16 0" stroke="#ff6b8b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="88" cy="166" r="3.5" fill="#3a2a00"/><circle cx="112" cy="166" r="3.5" fill="#3a2a00"/>
+    </svg>
+    <h1 id="q">Will you come play badminton with me?</h1>
+    <p class="sub">Just you, me, two rackets and a shuttle. 🏸</p>
+    <div class="row">
+      <button id="yes" type="button">Yes!</button>
+      <button id="no" type="button" tabindex="-1">No</button>
+    </div>
+  </div>
+  <p class="hint" id="hint"></p>
+</main>
+
+<style>
+#done{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:16px;background:var(--bg);z-index:10}
+#done.show{display:grid}
+#done h2{font:800 clamp(34px,8vw,56px)/1.05 "Baloo 2",system-ui,sans-serif;margin:10px 0}
+#done p{margin:0 auto;max-width:460px;font-size:18px}
+.big{font-size:84px;animation:smash .9s ease-out}
+@keyframes smash{0%{transform:translate(-60vw,40vh) rotate(-90deg)}70%{transform:translate(10px,-10px) rotate(10deg)}100%{transform:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
+</style>
+<section id="done" aria-live="polite">
+  <div>
+    <div class="big">🏸💛</div>
+    <h2 id="doneTitle">Yay! It's a date on the court!</h2>
+    <p>I knew you'd say yes. Get your shoes ready — loser buys the ice cream. 🍦</p>
+  </div>
+</section>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const yes=document.getElementById('yes'),no=document.getElementById('no'),hint=document.getElementById('hint');
+const done=document.getElementById('done');
+const name=new URLSearchParams(location.search).get('name');
+if(name){document.getElementById('q').textContent=name.slice(0,30)+', will you come play badminton with me?';
+  document.getElementById('doneTitle').textContent='Yay '+name.slice(0,30)+'! It\'s a date on the court!';}
+
+const noLines=['No','Are you sure?','Nope, too slow!','Try again 😜','Not happening','Wrong button!','Just click Yes','Missed me!','Out of bounds!','Fault! 🏸'];
+let dodges=0,started=false,finished=false;
+const px={x:innerWidth/2,y:innerHeight/2}; // pointer
+const yp={x:0,y:0}; // yes position (center)
+
+function runNo(fx,fy){
+  if(finished)return;
+  const r=no.getBoundingClientRect(),w=r.width,h=r.height,m=16;
+  if(!no.classList.contains('run')){no.style.left=r.left+'px';no.style.top=r.top+'px';no.classList.add('run');}
+  let x,y,tries=0;
+  do{
+    x=m+Math.random()*(innerWidth-w-2*m);
+    y=m+Math.random()*(innerHeight-h-2*m);
+    tries++;
+  }while(tries<40&&Math.hypot(x+w/2-fx,y+h/2-fy)<Math.min(innerWidth,innerHeight)*.35);
+  no.style.left=x+'px';no.style.top=y+'px';
+  dodges++;
+  no.textContent=noLines[dodges%noLines.length];
+  if(dodges===3)hint.textContent='Psst… the yellow one is right behind you 😉';
+}
+
+function nearNo(x,y,pad){
+  const r=no.getBoundingClientRect();
+  return x>r.left-pad&&x<r.right+pad&&y>r.top-pad&&y<r.bottom+pad;
+}
+
+function startChase(){
+  if(started)return;started=true;
+  const r=yes.getBoundingClientRect();
+  yp.x=r.left+r.width/2;yp.y=r.top+r.height/2;
+  // keep a placeholder so layout doesn't jump
+  const ph=document.createElement('span');ph.style.width=r.width+'px';ph.style.height=r.height+'px';ph.style.display='inline-block';
+  yes.after(ph);
+  yes.classList.add('chase');place();
+  requestAnimationFrame(tick);
+}
+function place(){
+  const w=yes.offsetWidth,h=yes.offsetHeight;
+  yes.style.transform=`translate(${yp.x-w/2}px,${yp.y-h/2}px)`;
+}
+function tick(){
+  if(finished)return;
+  // trail slightly behind and below the pointer
+  const tx=px.x-28,ty=px.y+30;
+  yp.x+=(tx-yp.x)*.09;yp.y+=(ty-yp.y)*.09;
+  place();
+  requestAnimationFrame(tick);
+}
+
+function move(x,y){
+  px.x=x;px.y=y;
+  startChase();
+  if(nearNo(x,y,40))runNo(x,y);
+}
+addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+addEventListener('pointerdown',e=>{px.x=e.clientX;px.y=e.clientY;if(nearNo(e.clientX,e.clientY,40)){e.preventDefault();runNo(e.clientX,e.clientY);}});
+addEventListener('touchstart',e=>{const t=e.touches[0];move(t.clientX,t.clientY);},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY);},{passive:true});
+no.addEventListener('mouseenter',e=>runNo(e.clientX,e.clientY));
+no.addEventListener('click',e=>{e.preventDefault();runNo(px.x,px.y);});
+no.addEventListener('focus',()=>{no.blur();runNo(px.x,px.y);});
+addEventListener('resize',()=>{if(no.classList.contains('run'))runNo(px.x,px.y);});
+
+yes.addEventListener('click',()=>{
+  if(finished)return;finished=true;
+  yes.style.display='none';no.style.display='none';hint.textContent='';
+  done.classList.add('show');confetti();
+});
+
+function confetti(){
+  const c=document.getElementById('confetti'),x=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cols=['#ffd23f','#ff6b8b','#ffffff','#7ee8a2','#6bc7ff'];
+  const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,
+    vx:(Math.random()-.5)*2,vy:2+Math.random()*3,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,
+    col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}
+    if(++f<420)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+}
+</script>
+</body>
+</html>
