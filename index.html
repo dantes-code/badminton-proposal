@@ -126,12 +126,17 @@ function place(){
   const w=yes.offsetWidth,h=yes.offsetHeight;
   yes.style.transform=`translate(${yp.x-w/2}px,${yp.y-h/2}px)`;
 }
+function overYes(pad){
+  const w=yes.offsetWidth,h=yes.offsetHeight;
+  return Math.abs(px.x-yp.x)<w/2+pad&&Math.abs(px.y-yp.y)<h/2+pad;
+}
 function tick(){
   if(finished)return;
-  // trail slightly behind and below the pointer
-  const tx=px.x-28,ty=px.y+30;
-  yp.x+=(tx-yp.x)*.09;yp.y+=(ty-yp.y)*.09;
-  place();
+  // trail behind the pointer and settle right under it; freeze once the pointer is on it so it can be clicked
+  if(!overYes(6)){
+    yp.x+=(px.x-yp.x)*.08;yp.y+=(px.y-yp.y)*.08;
+    place();
+  }
   requestAnimationFrame(tick);
 }
 
@@ -149,11 +154,13 @@ no.addEventListener('click',e=>{e.preventDefault();runNo(px.x,px.y);});
 no.addEventListener('focus',()=>{no.blur();runNo(px.x,px.y);});
 addEventListener('resize',()=>{if(no.classList.contains('run'))runNo(px.x,px.y);});
 
-yes.addEventListener('click',()=>{
+yes.addEventListener('pointerdown',e=>{e.stopPropagation();sayYes();});
+yes.addEventListener('click',sayYes);
+function sayYes(){
   if(finished)return;finished=true;
   yes.style.display='none';no.style.display='none';hint.textContent='';
   done.classList.add('show');confetti();
-});
+}
 
 function confetti(){
   const c=document.getElementById('confetti'),x=c.getContext('2d');
